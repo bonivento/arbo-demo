@@ -195,7 +195,8 @@ export function criaMaquete({ palco, canvas, movel, base = '/modelos' }) {
           map.magFilter = LinearFilter;
           map.needsUpdate = true;
         }
-        m.material = new MeshBasicMaterial({ map, side: DoubleSide, toneMapped: false });
+        // el modelo hecho en código trae la luz en el color de los vértices (y el piso, en la textura)
+        m.material = new MeshBasicMaterial({ map, vertexColors: !!m.geometry.getAttribute('color'), side: DoubleSide, toneMapped: false });
       }
     }
   }

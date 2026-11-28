@@ -193,7 +193,7 @@ export function criaPlanta(raiz, { movel, onComodo }) {
   /** anclas 3D proyectadas en cada cuadro: { id: [x, y] } en píxeles del escenario → posición dentro del bloque de la escena */
   function moveAncoras(ps) {
     for (const b of pontos.children) {
-      const p = ps[b.dataset.comodo];
+      const p = ps[b.dataset.un ?? b.dataset.comodo];
       if (!p) continue;
       b.style.left = `${((p[0] - t.x) / t.s).toFixed(1)}px`;
       b.style.top = `${((p[1] - t.y) / t.s).toFixed(1)}px`;
@@ -210,8 +210,38 @@ export function criaPlanta(raiz, { movel, onComodo }) {
     camada.style.setProperty('--vr', `${(855 * t.s).toFixed(0)}px`);
   }
 
+  /** los puntos vuelven a su lugar en la imagen del plano (después de la maqueta 3D, que los mueve en cada cuadro) */
+  function pontos2d() {
+    const hs = hotspots?.[tipologia] ?? {};
+    for (const b of pontos.children) {
+      const p = hs[b.dataset.un ?? b.dataset.comodo];
+      if (!p) continue;
+      b.style.left = `${p[0] * CORTE[0]}px`;
+      b.style.top = `${p[1] * CORTE[1]}px`;
+    }
+  }
+
+  /** el apartamento abierto (o el primero del recorrido de `id`): la cámara de la inmersión en la maqueta 3D */
+  function unidadeDe(id) {
+    const tip = TIPOLOGIAS[tipologia];
+    if (!tip.recorridos) return null;
+    const r = Object.keys(tip.recorridos).find((k) => tip.recorridos[k].comodos.some(([c]) => c === id));
+    const uns = (ANDARES[andar].unidades ?? []).filter((x) => x.recorrido === r);
+    return uns.find((y) => y.final === ultimo) ?? uns[0] ?? null;
+  }
+
   return {
     moveAncoras,
+    pontos2d,
+    /** clave de la pose de la inmersión: el apartamento (u01...) con recorridos, el espacio sin ellos */
+    chavePose(id) {
+      const u = unidadeDe(id);
+      return u ? `u${u.final}` : id;
+    },
+    /** el primer espacio del recorrido de la tipología (el botón "Ver fotos") */
+    primeiroComodo() {
+      return TIPOLOGIAS[tipologia].comodos[0][0];
+    },
     poeVinheta,
     carregaHotspots,
     preenche,

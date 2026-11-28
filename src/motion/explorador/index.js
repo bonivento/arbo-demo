@@ -303,6 +303,16 @@ export function explorador({ lenis, reduzido }) {
   // ---------- maqueta 3D ----------
   // el módulo (y three) solo se importa en el primer hover, junto con el .glb de la tipología
   const pode3d = PREDIO.maquete3d !== false && !reduzido && temWebGL();
+  // la persona eligió ver el plano en lugar de la maqueta (vale hasta que vuelva a elegir)
+  let preferePlano = false;
+  const corteImg = raiz.querySelector('.planta__corte');
+  const botaoAlterna = raiz.querySelector('.planta__alterna');
+  const rotuloAlterna = () => {
+    if (!botaoAlterna) return;
+    botaoAlterna.hidden = !pode3d;
+    botaoAlterna.textContent = modo3d ? 'Ver plano' : 'Ver maqueta 3D';
+    botaoAlterna.setAttribute('aria-pressed', String(!modo3d));
+  };
   let maquete = null;
   let maqueteP = null;
   let modo3d = false; // la planta está mostrando el canvas (y no la imagen fija)
@@ -332,6 +342,7 @@ export function explorador({ lenis, reduzido }) {
 
   /** lo que el clic va a necesitar (placa y modelo): se llama con el hover quieto y en el primer toque */
   function precarrega(andar) {
+    if (TIPOLOGIAS[ANDARES[andar]?.tipologia]?.comum) return;
     if (andar === PREDIO.voo) preparaClipe();
     zoom.prepara(andar);
     carrega3d(ANDARES[andar].tipologia);
@@ -339,8 +350,8 @@ export function explorador({ lenis, reduzido }) {
 
   /** espera el modelo como máximo `ms`; resuelve si se puede usar ahora */
   function espera3d(tipologia, ms) {
+    if (!pode3d || preferePlano) return Promise.resolve(false);
     if (carregadas[tipologia]) return Promise.resolve(true);
-    if (!pode3d) return Promise.resolve(false);
     return Promise.race([carrega3d(tipologia), new Promise((res) => setTimeout(() => res(false), ms))]);
   }
 
@@ -354,10 +365,15 @@ export function explorador({ lenis, reduzido }) {
     modo3d = sim;
     planta.camada.dataset.modo = sim ? '3d' : 'imagem';
     if (sim) planta.poeVinheta();
-    else gsap.set(canvas3d, { autoAlpha: 0 });
+    else {
+      gsap.set(canvas3d, { autoAlpha: 0 });
+      planta.pontos2d();
+    }
+    rotuloAlterna();
   }
 
   /** disolvido de la imagen fija al canvas, con la cámara en la pose del corte (el modelo llegó después de la transición) */
+  // el plano y la maqueta no coinciden cuadro a cuadro: el cambio es un disolvido cruzado (el plano sale mientras la maqueta entra)
   async function assenta3d(dur = 0.5) {
     await maquete.usa(planta.tipologia);
     const pc = maquete.pose('corte', { ...planta.t });
@@ -366,9 +382,45 @@ export function explorador({ lenis, reduzido }) {
     planta.poeVinheta();
     gsap.set(canvas3d, { autoAlpha: 0 });
     modo3d = true;
-    await gsap.to(canvas3d, { autoAlpha: 1, duration: dur, ease: 'power1.inOut' }).then();
+    rotuloAlterna();
+    await gsap.timeline()
+      .to(canvas3d, { autoAlpha: 1, duration: dur, ease: 'power1.inOut' }, 0)
+      .to(corteImg, { autoAlpha: 0, duration: dur * 0.8, ease: 'power1.inOut' }, 0)
+      .then();
     planta.camada.dataset.modo = '3d';
+    gsap.set(corteImg, { clearProps: 'opacity,visibility' });
   }
+
+  /** de la maqueta al plano: el plano entra encima y la maqueta se apaga */
+  async function assentaPlano(dur = 0.5) {
+    if (maquete) maquete.solta();
+    gsap.set(corteImg, { autoAlpha: 0 });
+    planta.camada.dataset.modo = 'imagem';
+    modo3d = false;
+    planta.pontos2d();
+    rotuloAlterna();
+    await gsap.timeline()
+      .to(corteImg, { autoAlpha: 1, duration: dur, ease: 'power1.inOut' }, 0)
+      .to(canvas3d, { autoAlpha: 0, duration: dur, ease: 'power1.inOut' }, 0.1)
+      .then();
+    gsap.set(corteImg, { clearProps: 'opacity,visibility' });
+  }
+
+  botaoAlterna?.addEventListener('click', async () => {
+    if (ocupado || estado !== 'planta' || !pode3d) return;
+    ocupado = true;
+    gsap.to(planta.pontos, { autoAlpha: 0, duration: 0.2 });
+    if (modo3d) {
+      preferePlano = true;
+      await assentaPlano();
+    } else {
+      preferePlano = false;
+      const ok = await carrega3d(planta.tipologia);
+      if (ok) await assenta3d();
+    }
+    gsap.to(planta.pontos, { autoAlpha: 1, duration: 0.35 });
+    ocupado = false;
+  });
 
   // ---------- fachada: hover, clic y toque ----------
   let ponteiro = 'mouse';
@@ -407,7 +459,7 @@ export function explorador({ lenis, reduzido }) {
   // ---------- planta ----------
   planta.card.addEventListener('click', (e) => {
     const acao = e.target.closest('[data-acao]')?.dataset.acao;
-    if (acao === 'fotos') irGaleria('living'); // la galería abre siempre por la sala
+    if (acao === 'fotos') irGaleria(planta.primeiroComodo()); // la galería abre por el primer espacio (la sala del tipo A)
     if (acao === 'fachada') voltarFachada();
   });
   raiz.querySelector('.galeria__voltar').addEventListener('click', () => voltarPlanta());
@@ -431,6 +483,14 @@ export function explorador({ lenis, reduzido }) {
 
   async function abrir(andar) {
     if (ocupado || !andar || estado !== 'fachada') return;
+    const tipA = TIPOLOGIAS[ANDARES[andar]?.tipologia];
+    if (tipA?.comum) {
+      // nivel común: no hay planta; la página baja hasta las amenidades
+      const alvo = document.querySelector(tipA.destino ?? '#lazer');
+      fachada.acende(0);
+      if (alvo) lenis ? lenis.scrollTo(alvo, { duration: 1.4, offset: -10 }) : alvo.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     ocupado = true;
     await rolaTopo();
     trava(true);
@@ -458,7 +518,8 @@ export function explorador({ lenis, reduzido }) {
     planta.card.querySelector('.planta__nome').focus({ preventScroll: true });
     ocupado = false;
     // el modelo no llegó a tiempo para la transición: entra por disolvido cuando llegue
-    if (pode3d && !modo3d) {
+    rotuloAlterna();
+    if (pode3d && !modo3d && !preferePlano) {
       const tip = planta.tipologia;
       carrega3d(tip).then((ok) => {
         if (ok && !modo3d && !ocupado && estado === 'planta' && planta.tipologia === tip) assenta3d();
@@ -695,7 +756,7 @@ export function explorador({ lenis, reduzido }) {
       // la cámara entra por el hueco sin techo y termina en la mirada de la foto; la foto se disuelve cuando los cuadros coinciden
       maquete.solta();
       const A = maquete.poseAtual;
-      const B = maquete.pose(comodo, qFoto(comodo));
+      const B = maquete.pose(planta.chavePose(comodo), qFoto(comodo));
       posesGaleria = { A: maquete.pose('corte', { ...planta.t }), B };
       const p = { u: 0 };
       gsap.set(foto, { scale: 1, transformOrigin: '50% 50%' });
@@ -734,7 +795,7 @@ export function explorador({ lenis, reduzido }) {
     } else if (modo3d) {
       // el espacio pudo haber cambiado en las pestañas: el regreso parte de la mirada del espacio que está en la pantalla
       const A = maquete.pose('corte', { ...planta.t });
-      const B = maquete.pose(galeria.comodo, qFoto(galeria.comodo));
+      const B = maquete.pose(planta.chavePose(galeria.comodo), qFoto(galeria.comodo));
       posesGaleria = { A, B };
       const p = { u: 1 };
       gsap.set(planta.card, { autoAlpha: 0 });

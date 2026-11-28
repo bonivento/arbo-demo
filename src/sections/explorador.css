@@ -56,6 +56,10 @@
   color: var(--areia);
 }
 
+.selo[data-status='comum'] {
+  color: var(--travertino);
+}
+
 .selo[data-status='vendido'] {
   color: rgba(241, 236, 227, 0.42);
 }
@@ -647,6 +651,37 @@
 .planta__comodos button.ativo .planta__seta {
   opacity: 1;
   transform: none;
+}
+
+/* alternar entre la maqueta 3D y el plano */
+.planta__alterna {
+  position: absolute;
+  left: var(--margem);
+  top: calc(var(--nav-h) + 12px);
+  z-index: 3;
+}
+
+.planta__alterna[hidden] {
+  display: none;
+}
+
+.explorador:not([data-estado='planta']) .planta__alterna {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.planta__alterna {
+  transition: opacity 0.4s var(--ease), background-color 0.3s;
+}
+
+@media (max-width: 760px) {
+  .planta__alterna {
+    top: calc(var(--nav-h) + 4px);
+    left: 12px;
+    min-height: 36px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
 }
 
 /* planta del piso con recorridos: los números de los apartamentos de cada recorrido */

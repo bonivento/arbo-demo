@@ -3,7 +3,7 @@
 // el hit-test es un acceso directo a ese array, con el cursor llevado a las coordenadas de la imagen por la inversa de la
 // transformación de encuadre (el mismo object-fit: cover de la capa).
 import { gsap } from 'gsap';
-import { ANDARES, PREDIO, STATUS } from '../../data/unidades.js';
+import { ANDARES, PREDIO, STATUS, TIPOLOGIAS } from '../../data/unidades.js';
 import { aplica, clamp, cobre, naTela } from './enquadra.js';
 
 const ORIGINAL = [2560, 1440];
@@ -394,6 +394,11 @@ export function criaFachada(raiz, { movel }) {
     sel('.card-andar__num').innerHTML = `${andar}<span>º</span>`;
     sel('.card-andar__tipo').textContent = u.resumo;
     sel('.card-andar__preco').textContent = u.precoCard;
+    const tip = TIPOLOGIAS[u.tipologia];
+    const acao = tip.acao ?? 'Ver planta';
+    sel('.card-andar__ver').innerHTML = `${acao} <span aria-hidden="true">→</span>`;
+    sel('.card-andar__dica').textContent = tip.dica ?? 'Haz clic para ver la planta';
+    sel('.rotulo').textContent = tip.comum ? 'Nivel' : 'Piso';
     const selo = sel('.selo');
     selo.dataset.status = u.status;
     selo.querySelector('b').textContent = STATUS[u.status];

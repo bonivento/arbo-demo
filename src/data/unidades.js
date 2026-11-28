@@ -1,29 +1,32 @@
 // Datos del edificio, de las tipologías y de las unidades. DEMO para presentación: Costa Serrana · Etapa 2 (Santa Marta).
-// Torre interactiva: la de la derecha en el render nocturno (18 niveles contados en el render, incluida la corona de vidrio).
+// Torre interactiva: la de la derecha en el render nocturno. 21 niveles, como el plano: 1 lobby, 2 amenidades (las piscinas del
+// piso 2), 3 a 20 apartamentos (las 18 losas del render) y 21 zonas comunes de la cubierta (control de cambios del plano).
 // Apartamentos por piso, tipos y áreas: del plano arquitectónico del piso 3 (planta.pdf). Precios: "A consultar". Estatus: todo disponible.
 
 // ---------- el edificio ----------
 export const PREDIO = {
   // del primer al último piso con unidades: el mismo número que el mapa de los pisos pinta en R (rgb(andar, 0, 255))
-  primeiro: 2,
-  ultimo: 19,
+  primeiro: 1,
+  ultimo: 21,
   // el piso de ejemplo: los botones "Ver la planta" de las secciones abren en él, y la página se prepara con él
   exemplo: 10,
   // sin vuelo (no hay video del edificio)
   voo: null,
-  // sin maqueta 3D (.glb): la planta es la imagen fija y Three.js no se carga
-  maquete3d: false,
-  // la regla de los números a la izquierda de la torre (el 19 es la corona, de otra altura)
-  regua: [2, 18],
+  // maqueta 3D del piso (public/modelos/tipo-*.glb, hecha en código desde el plano: fonte/costa-serrana-herramientas/modelo-piso.mjs);
+  // false: la planta es solo la imagen del plano y Three.js no se carga
+  maquete3d: true,
+  // la regla de los números a la izquierda de la torre: de dos pisos regulares (el lobby y la cubierta tienen otra altura)
+  regua: [3, 19],
 };
 
 /** la tipología de cada piso (una clave de TIPOLOGIAS) */
-export const tipologiaDoAndar = () => 'tipo';
+export const tipologiaDoAndar = (andar) => ({ 1: 'lobby', 2: 'amenidades', 21: 'cubierta' })[andar] ?? 'tipo';
 
 export const STATUS = {
   disponivel: 'Disponible',
   reservado: 'Reservado',
   vendido: 'Vendido',
+  comum: 'Zona común',
 };
 
 // estatus por piso, en un edificio de un departamento por piso (lo que no está aquí es "disponivel")
@@ -70,7 +73,13 @@ const RECORRIDOS = {
   },
 };
 
+// los niveles comunes: en la fachada muestran la tarjeta y el clic lleva a la sección de amenidades (no abren planta)
+const comum = (nome, resumo) => ({ nome, comum: true, resumo, destino: '#lazer', acao: 'Ver amenidades', dica: 'Haz clic para ver las amenidades', preco: () => 'Zona común' });
+
 export const TIPOLOGIAS = {
+  lobby: comum('Lobby', 'Lobby, portería y acceso'),
+  amenidades: comum('Amenidades', 'Piscinas, spa y gimnasio'),
+  cubierta: comum('Cubierta', 'Terrazas y zonas comunes'),
   tipo: {
     nome: 'Piso tipo',
     titulo: (andar) => `Piso ${andar}`,
@@ -120,7 +129,7 @@ for (let andar = PREDIO.primeiro; andar <= PREDIO.ultimo; andar++) {
   const tip = TIPOLOGIAS[tipologia];
   if (!tip?.unidades?.length) {
     // un departamento por piso
-    const status = STATUS_ANDAR[andar] ?? 'disponivel';
+    const status = tip.comum ? 'comum' : (STATUS_ANDAR[andar] ?? 'disponivel');
     const preco = moeda(tip.preco(andar));
     ANDARES[andar] = {
       andar,
@@ -129,6 +138,7 @@ for (let andar = PREDIO.primeiro; andar <= PREDIO.ultimo; andar++) {
       preco,
       resumo: tip.resumo,
       precoCard: status === 'vendido' ? 'Unidad vendida' : preco,
+      comum: !!tip.comum,
       unidades: null,
     };
     continue;

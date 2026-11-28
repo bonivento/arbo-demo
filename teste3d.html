@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#0f1620"><canvas id="c" style="width:1600px;height:900px"></canvas>
+<script type="module">
+import { WebGLRenderer, Scene, PerspectiveCamera, MeshBasicMaterial, DoubleSide, SRGBColorSpace, Color } from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const r = new WebGLRenderer({ canvas: document.getElementById('c'), antialias: true }); r.setSize(1600, 900, false); r.outputColorSpace = SRGBColorSpace; r.setClearColor(0x0f1620);
+const cena = new Scene(); const cam = new PerspectiveCamera();
+const poses = await (await fetch(q.get('json'))).json();
+const g = await new GLTFLoader().loadAsync(q.get('glb'));
+g.scene.traverse((o) => { if (!o.isMesh) return; const n = o.material.name; const map = o.material.map; if (map) map.colorSpace = SRGBColorSpace;
+  o.material = n === 'vidro' ? new MeshBasicMaterial({ color: 0x9c8a64, transparent: true, opacity: 0.25, depthWrite: false, side: DoubleSide }) : n === 'agua' ? new MeshBasicMaterial({ color: 0x3f8583, transparent: true, opacity: 0.6 }) : new MeshBasicMaterial({ map, vertexColors: !!o.geometry.attributes.color, side: DoubleSide }); });
+cena.add(g.scene);
+const p = q.get('pose') === 'frente' ? poses.frente : q.get('pose')?.startsWith('u') ? poses.comodos[q.get('pose')] : poses.corte;
+const k = 36 / p.lente, near = 0.1; cam.position.set(...p.loc); cam.lookAt(...p.alvo); cam.updateMatrixWorld();
+const asp = 900 / 1600;
+cam.projectionMatrix.makePerspective((-0.5 + p.sx) * k * near, (0.5 + p.sx) * k * near, (0.5 * asp + p.sy) * k * near, (-0.5 * asp + p.sy) * k * near, near, 500);
+cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+r.render(cena, cam); document.title = 'ok';
+</script></body></html>
