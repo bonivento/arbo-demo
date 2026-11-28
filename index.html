@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Costa Serrana · Etapa 2 · Santa Marta</title>
+    <meta name="description" content="Costa Serrana Etapa 2: apartamentos de vivienda turística en Pozos Colorados, Santa Marta, entre la Sierra Nevada y el mar Caribe. Aparta-suites de 35 a 91 m², con piscinas, spa, gimnasio y coworking." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="fetch" href="/img/hero/andares.json" crossorigin />
+  </head>
+  <body>
+    <div class="abertura" aria-hidden="true">
+      <p class="abertura__marca">Costa Serrana</p>
+      <span class="abertura__linha"><i></i></span>
+    </div>
+
+    <header class="nav">
+      <a class="nav__pilula nav__pilula--marca vidro" href="#explorador" aria-label="Costa Serrana, inicio">
+        <span class="logo">Costa Serrana</span>
+        <span class="nav__local">Pozos Colorados · Santa Marta</span>
+      </a>
+      <div class="nav__pilula nav__pilula--links vidro">
+        <nav class="nav__links" aria-label="Secciones">
+          <a href="#sobre">Proyecto</a>
+          <a href="#apartamento">Apartamento</a>
+          <a href="#lazer">Amenidades</a>
+        </nav>
+        <a class="botao botao--creme nav__cta" href="#contato">Agendar visita</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · Explorador: fachada → planta → galería, en el mismo escenario -->
+      <section class="explorador" id="explorador" data-estado="fachada" aria-label="Explorador del edificio">
+        <div class="palco">
+          <div class="fachada">
+            <div class="fachada__cena">
+              <img class="fachada__base" alt="Las dos torres de Costa Serrana al anochecer, vistas desde la vía, con los balcones encendidos y las palmas del acceso" draggable="false" />
+              <div class="fachada__andares"></div>
+            </div>
+            <!-- el zoom del clic en el piso se pinta aquí (sin placa, con la fachada misma: zoom.js) -->
+            <canvas class="fachada__zoom" aria-hidden="true"></canvas>
+            <div class="fachada__veu" aria-hidden="true"></div>
+            <svg class="fio" aria-hidden="true"><path class="fio__linha" /><circle class="fio__ponto" r="3" /></svg>
+            <div class="card-andar" aria-live="polite">
+              <div class="card-andar__topo">
+                <span class="rotulo">Piso</span>
+                <span class="selo"><i></i><b></b></span>
+              </div>
+              <p class="card-andar__num"></p>
+              <p class="card-andar__tipo"></p>
+              <p class="card-andar__preco"></p>
+              <button class="card-andar__ver" type="button">Ver planta <span aria-hidden="true">→</span></button>
+              <p class="card-andar__dica">Haz clic para ver la planta</p>
+            </div>
+            <div class="fachada__texto">
+              <p class="rotulo">Preventa · Etapa 2 · Pozos Colorados</p>
+              <h1>Entre la Sierra Nevada y <em>el mar Caribe.</em></h1>
+            </div>
+            <p class="fachada__dica"><i></i><span class="so-mouse">Pasa el mouse por un piso</span><span class="so-toque">Toca un piso</span></p>
+            <p class="fachada__pe">Santa Marta <span aria-hidden="true">·</span> Desplázate para ver el proyecto <span aria-hidden="true">↓</span></p>
+            <div class="fachada__numeros" aria-hidden="true"></div>
+            <ol class="fachada__lista" aria-label="Pisos"></ol>
+          </div>
+
+          <video class="clipe" muted playsinline preload="none" aria-hidden="true"></video>
+
+          <div class="planta" aria-hidden="true">
+            <canvas class="planta__maquete" aria-hidden="true"></canvas>
+            <div class="planta__vista">
+              <div class="planta__zoom">
+                <div class="planta__cena">
+                  <img class="planta__corte" alt="" draggable="false" />
+                  <div class="planta__pontos"></div>
+                </div>
+              </div>
+            </div>
+            <aside class="planta__card" data-lenis-prevent>
+              <p class="rotulo planta__andar"></p>
+              <h2 class="planta__nome" tabindex="-1"></h2>
+              <dl class="planta__numeros"></dl>
+              <p class="planta__preco"></p>
+              <p class="planta__texto"></p>
+              <ul class="planta__comodos"></ul>
+              <div class="planta__acoes">
+                <button class="botao botao--creme" type="button" data-acao="fotos">Ver fotos</button>
+                <button class="botao botao--fio" type="button" data-acao="fachada">Volver a la fachada</button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="galeria" aria-hidden="true">
+            <div class="galeria__fotos">
+              <img class="galeria__foto" alt="" draggable="false" />
+              <img class="galeria__foto" alt="" draggable="false" />
+            </div>
+            <div class="galeria__veu" aria-hidden="true"></div>
+            <div class="galeria__legenda">
+              <p class="rotulo galeria__onde"></p>
+              <h2 class="galeria__nome"></h2>
+              <button class="botao botao--escuro galeria__voltar" type="button"><span aria-hidden="true">←</span> Volver a la planta</button>
+            </div>
+            <div class="galeria__abas" role="tablist" aria-label="Espacios"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · El proyecto: la frase -->
+      <section class="sobre" id="sobre">
+        <p class="selo-secao" data-revela="y:20,dur:0.6">El proyecto</p>
+        <h2 data-revela="y:40,dur:0.8,atraso:0.1">
+          Vivienda turística en Pozos Colorados, a <em>400 m del C.C. Zazué</em> y a <em>3.5 km del aeropuerto.</em>
+        </h2>
+      </section>
+
+      <!-- 3 · La ubicación, vista aérea -->
+      <section class="destaque" id="predio">
+        <figure class="destaque__quadro" data-revela="y:60,dur:0.9">
+          <img src="/img/predio/fachada-1920.webp" srcset="/img/predio/fachada-960.webp 960w, /img/predio/fachada-1920.webp 1920w" sizes="(max-width: 1240px) 100vw, 1160px" alt="Vista aérea de las torres de Costa Serrana junto a la vía, con los edificios de Pozos Colorados y el mar al fondo" width="1920" height="1080" loading="lazy" />
+          <figcaption class="destaque__pe">
+            <div class="vidro destaque__nota">
+              <p class="selo-secao">La ubicación</p>
+              <p>Sobre la vía de Pozos Colorados, con acceso fácil a la playa Bello Horizonte y al centro histórico de Santa Marta. El proyecto tiene certificación EDGE: un 20% menos de consumo de agua y de energía.</p>
+            </div>
+            <a class="botao botao--vidro" href="#explorador">Explorar el edificio</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 4 · El apartamento -->
+      <section class="residencia" id="apartamento">
+        <header class="residencia__topo">
+          <h2 data-revela="y:40,dur:0.8">Apartamento <em>tipo A</em></h2>
+          <p class="selo-secao" data-revela="y:20,dur:0.6,atraso:0.1">91.13 m² construidos · 2 alcobas · 2 baños</p>
+        </header>
+        <div class="residencia__grade">
+          <figure class="residencia__foto" data-revela="x:-40,dur:0.8,atraso:0.1">
+            <img src="/img/tipo/a_living-1672.webp" srcset="/img/tipo/a_living-960.webp 960w, /img/tipo/a_living-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Sala del apartamento tipo A, con el sofá claro, la barra de la cocina y los muebles en madera" width="1672" height="941" loading="lazy" />
+          </figure>
+          <div class="residencia__texto" data-revela="x:40,dur:0.8,atraso:0.2">
+            <div>
+              <p class="selo-secao">La planta</p>
+              <p>Sala, comedor y cocina abiertos hacia un balcón cubierto en esquina, con espacio para hidromasaje. Dos alcobas, dos baños y zona de ropas. Es el apartamento 01 de cada piso; en el explorador se pueden recorrer también los tipos B y C.</p>
+            </div>
+            <hr />
+            <div>
+              <p class="selo-secao">Los acabados</p>
+              <p>Cocina con barra en superficie blanca y muebles en madera clara, piso claro en todo el apartamento y baños en tono grafito. [completar: especificación de acabados]</p>
+            </div>
+            <dl class="residencia__nums">
+              <div><dd>91.13 m²</dd><dt>construidos</dt></div>
+              <div><dd>60.40 m²</dd><dt>privados</dt></div>
+              <div><dd>21.78 m²</dd><dt>de terraza</dt></div>
+            </dl>
+            <div class="residencia__pe">
+              <button class="botao botao--musgo" type="button" data-explorar="10">Ver la planta</button>
+              <span><b>A consultar</b></span>
+            </div>
+          </div>
+        </div>
+        <ul class="residencia__ambientes">
+          <li data-revela="y:50,dur:0.8">
+            <figure><img src="/img/tipo/a_cozinha-960.webp" alt="Cocina abierta con barra, nevera y estufa a gas" width="960" height="540" loading="lazy" /></figure>
+            <p>Cocina</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="/img/tipo/a_suite-960.webp" alt="Alcoba principal con ventana hacia el balcón y vista al mar" width="960" height="540" loading="lazy" /></figure>
+            <p>Alcoba principal</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.3">
+            <figure><img src="/img/tipo/a_varanda-960.webp" alt="Balcón en esquina con jacuzzi, comedor exterior y vista a Pozos Colorados y al mar" width="960" height="540" loading="lazy" /></figure>
+            <p>Balcón con jacuzzi</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5 · Amenidades -->
+      <section class="lazer" id="lazer">
+        <header class="lazer__topo" data-revela="y:30,dur:0.7">
+          <h2>Amenidades</h2>
+          <p class="selo-secao">Piscinas, spa, gimnasio y coworking</p>
+        </header>
+        <div class="lazer__grade">
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8">
+            <figure><img src="/img/lazer/lobby-960.webp" srcset="/img/lazer/lobby-960.webp 960w, /img/lazer/lobby-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Acceso de Costa Serrana con la pérgola de madera, los jardines y el letrero del proyecto" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Acceso</p>
+              <h3>Llegada bajo la pérgola</h3>
+              <p>Acceso vehicular y peatonal con jardines tropicales, lobby y portería. [completar: horario de vigilancia]</p>
+            </div>
+          </article>
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="/img/lazer/terraco-960.webp" srcset="/img/lazer/terraco-960.webp 960w, /img/lazer/terraco-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Terraza panorámica con piscina de borde infinito, camastros y vista a la bahía" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Terrazas</p>
+              <h3>Piscina con vista al mar</h3>
+              <p>Piscinas para adultos y niños, terrazas panorámicas con jacuzzi, zonas húmedas y spa, gimnasio, coworking, salas lounge, zona para niños y restaurante.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 · Información del proyecto -->
+      <section class="ficha" id="ficha">
+        <h2 data-revela="y:40,dur:0.8">El proyecto <em>en números</em></h2>
+        <ul class="ficha__numeros">
+          <li data-revela="y:20,dur:0.6"><b>2</b><span>torres</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.08"><b>11</b><span>aparta-suites por piso</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.16"><b>35–91 m²</b><span>construidos</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.24"><b>EDGE</b><span>certificación sostenible</span></li>
+        </ul>
+        <dl class="ficha__lista" data-revela="y:30,dur:0.7">
+          <div><dt>Dirección</dt><dd>Carrera 4 n.º 116-297, Lote A1 · Bello Horizonte, Santa Marta</dd></div>
+          <div><dt>Etapa</dt><dd>Etapa 2</dd></div>
+          <div><dt>Constructora</dt><dd>[completar]</dd></div>
+          <div><dt>Arquitectura</dt><dd>Taller Siete SAS</dd></div>
+          <div><dt>Entrega</dt><dd>[completar]</dd></div>
+          <div><dt>Aparta-suites por piso</dt><dd>1 tipo A (91.13 m²), 6 tipo B (35.8–35.9 m²), 2 tipo C y C1 (58.6–58.9 m²), 1 tipo D1 (43.28 m²) y 1 tipo D2 (69.73 m²), en área construida</dd></div>
+          <div><dt>Amenidades</dt><dd>Piscinas de adultos y niños, spa con sauna y turco, gimnasio, coworking, pádel, parque infantil, BBQ, salón comunal y teatrino</dd></div>
+          <div><dt>Parqueaderos</dt><dd>[completar]</dd></div>
+        </dl>
+      </section>
+
+      <!-- 7 · Contacto -->
+      <section class="contato" id="contato">
+        <div class="contato__texto">
+          <p class="selo-secao" data-revela="y:20,dur:0.6">Visita</p>
+          <h2 data-revela="y:40,dur:0.8">Agenda una <em>visita</em> a la sala de ventas.</h2>
+          <p data-revela="y:30,dur:0.7,atraso:0.1">Escríbenos por WhatsApp o déjanos tus datos y un asesor te contacta. [completar: dirección y horario de la sala de ventas]</p>
+          <p class="contato__tel" data-revela="y:30,dur:0.7,atraso:0.15"><a href="https://api.whatsapp.com/send?phone=573103519618" target="_blank" rel="noopener">310 351 9618</a></p>
+        </div>
+        <form class="form" novalidate data-revela="y:40,dur:0.8,atraso:0.1">
+          <label><span>Nombre</span><input name="nome" autocomplete="name" required /></label>
+          <label><span>Teléfono</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          <label><span>Correo</span><input name="email" type="email" autocomplete="email" required /></label>
+          <fieldset>
+            <legend>Apartamento</legend>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="a" checked /><span>Tipo A · 91 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="b" /><span>Tipo B · 36 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="c" /><span>Tipo C · 59 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="d1" /><span>Tipo D1 · 43 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="d2" /><span>Tipo D2 · 70 m²</span></label>
+          </fieldset>
+          <button class="botao botao--musgo form__enviar" type="submit">Pedir una cita</button>
+          <p class="form__aviso" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__topo">
+        <div class="rodape__marca">
+          <a class="logo logo--musgo" href="#explorador" aria-label="Costa Serrana, inicio">Costa Serrana</a>
+          <p>Apartamentos de vivienda turística en Pozos Colorados, Santa Marta. Etapa 2.</p>
+        </div>
+        <nav class="rodape__colunas" aria-label="Pie de página">
+          <div>
+            <p class="selo-secao">Apartamentos</p>
+            <a href="#apartamento">Apartamento tipo A</a>
+            <a href="#explorador">Explorar el edificio</a>
+          </div>
+          <div>
+            <p class="selo-secao">Proyecto</p>
+            <a href="#predio">La ubicación</a>
+            <a href="#lazer">Amenidades</a>
+            <a href="#ficha">Ficha técnica</a>
+          </div>
+          <div>
+            <p class="selo-secao">Contacto</p>
+            <a href="#contato">Agendar visita</a>
+            <a href="https://api.whatsapp.com/send?phone=573103519618" target="_blank" rel="noopener">310 351 9618</a>
+          </div>
+        </nav>
+      </div>
+      <div class="rodape__pe">
+        <p>© 2026 Costa Serrana · Demostración para presentación, no publicada</p>
+        <p>Imágenes meramente ilustrativas. Radicación de documentos para enajenación n.º [completar]. Precios y disponibilidad sujetos a cambio sin previo aviso.</p>
+      </div>
+      <p class="rodape__nome" aria-hidden="true">Costa Serrana</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

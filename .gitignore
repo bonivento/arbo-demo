@@ -1,0 +1,18 @@
+node_modules
+dist
+.vercel
+.env*
+.DS_Store
+# renders do Blender (refeitos pelos scripts de fonte/)
+fonte/render/
+fonte/*.blend1
+fonte/predio-exemplo.blend
+__pycache__/
+# o que o `npm run prepara` tirou do site (a torre, o voo e a maquete do prédio da demo)
+fonte/demo/
+
+.vercel
+.env*
+
+# material de entrada (imágenes del tour, renders intermedios): pesado y se rehace
+entrada/

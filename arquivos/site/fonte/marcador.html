@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marcador</title>
+<style>
+  :root { --fundo: #0f1620; --painel: #18212c; --fio: rgba(241,236,227,.16); --texto: #f1ece3; --fraco: rgba(241,236,227,.62); --luz: #f3c98b; --azul: #4fc3f7; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--fundo); color: var(--texto); font: 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; }
+  body { display: grid; grid-template-columns: 1fr 340px; grid-template-rows: auto 1fr; height: 100vh; }
+  header { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--fio); }
+  header b { margin-right: 12px; font-weight: 600; }
+  .aba { padding: 6px 14px; border: 1px solid var(--fio); border-radius: 99px; background: none; color: var(--texto); cursor: pointer; font: inherit; }
+  .aba[aria-selected="true"] { background: var(--texto); color: var(--fundo); }
+  .aba:disabled { opacity: .35; cursor: default; }
+  main { position: relative; overflow: hidden; cursor: grab; }
+  main.arrastando { cursor: grabbing; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  aside { border-left: 1px solid var(--fio); background: var(--painel); padding: 18px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+  h2 { font-size: 16px; font-weight: 600; }
+  ol { padding-left: 18px; color: var(--fraco); display: grid; gap: 6px; }
+  ol b { color: var(--texto); font-weight: 600; }
+  label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  input[type=number] { width: 80px; padding: 6px 8px; background: var(--fundo); color: var(--texto); border: 1px solid var(--fio); border-radius: 6px; font: inherit; }
+  button.acao { padding: 10px 14px; border-radius: 99px; border: 0; background: var(--luz); color: #12150f; font: inherit; font-weight: 600; cursor: pointer; }
+  button.sec { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--fio); background: none; color: var(--texto); font: inherit; cursor: pointer; }
+  .comodos { display: grid; gap: 4px; }
+  .comodos button { text-align: left; padding: 8px 10px; border: 1px solid var(--fio); border-radius: 8px; background: none; color: var(--texto); font: inherit; cursor: pointer; display: flex; justify-content: space-between; }
+  .comodos button[aria-pressed="true"] { border-color: var(--luz); color: var(--luz); }
+  .comodos button span { color: var(--fraco); font-size: 12px; }
+  .msg { white-space: pre-wrap; font-size: 12.5px; color: var(--fraco); border-top: 1px solid var(--fio); padding-top: 12px; }
+  .msg.ok { color: #a5d6a7; }
+  .msg.erro { color: #ef9a9a; }
+  .dica { font-size: 12px; color: var(--fraco); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><b>Marcador</b><nav id="abas"></nav></header>
+<main id="palco"><canvas id="tela"></canvas></main>
+<aside>
+  <section id="painel-andares" hidden>
+    <h2>Los pisos sobre la fachada</h2>
+    <ol>
+      <li>Indica el <b>primer</b> y el <b>último</b> piso con departamentos.</li>
+      <li>Arrastra las <b>cuatro esquinas naranjas</b>. Cada línea va <b>en medio de una losa</b> (la franja entre un piso y otro): las de arriba en la losa encima del último piso, las de abajo en la losa debajo del primero.</li>
+      <li>Revisa que cada franja cubra un piso. Pisos de alturas diferentes (basamento, penthouse): desmarca “uniformes” y arrastra las puntas de cada línea.</li>
+      <li>Haz clic en <b>Guardar</b>.</li>
+    </ol>
+    <label>Primer piso <input id="primeiro" type="number" min="1" max="250" /></label>
+    <label>Último piso <input id="ultimo" type="number" min="1" max="250" /></label>
+    <label><span>Pisos uniformes</span><input id="igual" type="checkbox" checked /></label>
+    <button class="sec" id="redistribui" type="button">Repartir por igual de nuevo</button>
+    <p class="dica">La rueda del mouse acerca; arrastrar el fondo mueve la imagen.</p>
+    <button class="acao" id="salva-andares" type="button">Guardar los pisos</button>
+  </section>
+  <section id="painel-planta" hidden>
+    <h2 id="titulo-planta"></h2>
+    <ol>
+      <li>Arrastra las <b>dos esquinas azules</b> hasta que el rectángulo cubra la maqueta entera, con poca holgura.</li>
+      <li>Haz clic en un espacio de la lista y después <b>en medio de él</b>, en la imagen. Los puntos se pueden arrastrar.</li>
+      <li>Haz clic en <b>Guardar</b>.</li>
+    </ol>
+    <div class="comodos" id="comodos"></div>
+    <button class="acao" id="salva-planta" type="button">Guardar la planta</button>
+  </section>
+  <p class="msg" id="msg"></p>
+</aside>
+<script>
+const $ = (s) => document.querySelector(s);
+const tela = $('#tela'), ctx = tela.getContext('2d'), palco = $('#palco'), msg = $('#msg');
+let D = null, modo = null, img = null, IW = 0, IH = 0;
+let vista = { s: 1, x: 0, y: 0 };
+let andares = { linhas: [], primeiro: 2 };
+let planta = { tip: null, foco: null, pontos: {}, sel: null };
+const HERO = [2560, 1440];
+
+const fala = (t, tipo = '') => { msg.textContent = t; msg.className = `msg ${tipo}`; };
+const carrega = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+
+// ---------- vista: imagen entera en la pantalla, la rueda acerca, arrastrar el fondo mueve ----------
+function cabe() {
+  const r = palco.getBoundingClientRect();
+  const s = Math.min(r.width / IW, r.height / IH) * 0.96;
+  vista = { s, x: (r.width - IW * s) / 2, y: (r.height - IH * s) / 2 };
+}
+const naTela = ([x, y]) => [vista.x + x * vista.s, vista.y + y * vista.s];
+const naImagem = (cx, cy) => { const r = tela.getBoundingClientRect(); return [(cx - r.left - vista.x) / vista.s, (cy - r.top - vista.y) / vista.s]; };
+
+function desenha() {
+  const dpr = devicePixelRatio || 1;
+  const r = palco.getBoundingClientRect();
+  if (tela.width !== Math.round(r.width * dpr)) { tela.width = Math.round(r.width * dpr); tela.height = Math.round(r.height * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, r.width, r.height);
+  if (!img) return;
+  ctx.drawImage(img, vista.x, vista.y, IW * vista.s, IH * vista.s);
+  if (modo === 'andares') desenhaAndares(); else desenhaPlanta();
+}
+
+const alca = (p, cor, raio = 7) => {
+  const [x, y] = naTela(p);
+  ctx.beginPath(); ctx.arc(x, y, raio, 0, Math.PI * 2);
+  ctx.fillStyle = cor; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#0f1620'; ctx.stroke();
+};
+const rotulo = (t, x, y, alinha = 'center') => {
+  ctx.font = '600 12px system-ui'; ctx.textAlign = alinha; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,22,32,.85)'; ctx.strokeText(t, x, y);
+  ctx.fillStyle = '#fff'; ctx.fillText(t, x, y);
+};
+
+// ---------- pisos ----------
+function totalAndares() { return Math.max(1, +$('#ultimo').value - +$('#primeiro').value + 1); }
+
+function distribui(manterPontas = true) {
+  const n = totalAndares();
+  const L = andares.linhas;
+  const topo = manterPontas && L.length ? L[0] : { e: [IW * 0.42, IH * 0.1], d: [IW * 0.58, IH * 0.1] };
+  const pe = manterPontas && L.length ? L[L.length - 1] : { e: [IW * 0.42, IH * 0.82], d: [IW * 0.58, IH * 0.82] };
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  andares.linhas = Array.from({ length: n + 1 }, (_, k) => ({ e: mix(topo.e, pe.e, k / n), d: mix(topo.d, pe.d, k / n) }));
+}
+
+function desenhaAndares() {
+  const L = andares.linhas, n = L.length - 1, p1 = +$('#primeiro').value;
+  for (let k = 0; k < n; k++) {
+    const pol = [L[k].e, L[k].d, L[k + 1].d, L[k + 1].e].map(naTela);
+    ctx.beginPath(); pol.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
+    ctx.fillStyle = k % 2 ? 'rgba(255,179,71,.30)' : 'rgba(79,195,247,.30)'; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke();
+    const [x, y] = naTela([(L[k].e[0] + L[k + 1].e[0]) / 2, (L[k].e[1] + L[k + 1].e[1]) / 2]);
+    rotulo(`${p1 + n - 1 - k}º`, x - 8, y, 'right');
+  }
+  const igual = $('#igual').checked;
+  L.forEach((l, k) => {
+    const canto = k === 0 || k === n;
+    if (!canto && igual) return;
+    alca(l.e, canto ? '#ffb347' : '#fff', canto ? 8 : 5);
+    alca(l.d, canto ? '#ffb347' : '#fff', canto ? 8 : 5);
+  });
+}
+
+// ---------- planta ----------
+function desenhaPlanta() {
+  const f = planta.foco;
+  const a = naTela([f.x0 * IW, f.y0 * IH]), b = naTela([f.x1 * IW, f.y1 * IH]);
+  ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = '#4fc3f7';
+  ctx.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); ctx.setLineDash([]);
+  alca([f.x0 * IW, f.y0 * IH], '#4fc3f7', 8); alca([f.x1 * IW, f.y1 * IH], '#4fc3f7', 8);
+  for (const [id, nome] of D.tipologias[planta.tip].comodos) {
+    const p = planta.pontos[id];
+    if (!p) continue;
+    alca([p[0] * IW, p[1] * IH], id === planta.sel ? '#f3c98b' : '#fff', 9);
+    const [x, y] = naTela([p[0] * IW, p[1] * IH]);
+    rotulo(nome, x, y - 18);
+  }
+}
+
+function listaComodos() {
+  const el = $('#comodos');
+  el.innerHTML = '';
+  for (const [id, nome] of D.tipologias[planta.tip].comodos) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', id === planta.sel);
+    b.innerHTML = `${nome}<span>${planta.pontos[id] ? 'marcado' : 'falta'}</span>`;
+    b.onclick = () => { planta.sel = id; listaComodos(); desenha(); };
+    el.append(b);
+  }
+}
+
+// ---------- arrastrar ----------
+let pega = null; // { tipo, ...}
+function alvoEm(cx, cy) {
+  const [ix, iy] = naImagem(cx, cy);
+  const perto = (p, raio = 12) => Math.hypot((p[0] - ix) * vista.s, (p[1] - iy) * vista.s) < raio;
+  if (modo === 'andares') {
+    const L = andares.linhas, n = L.length - 1, igual = $('#igual').checked;
+    for (let k = 0; k <= n; k++) {
+      if (igual && k !== 0 && k !== n) continue;
+      for (const lado of ['e', 'd']) if (perto(L[k][lado])) return { tipo: 'linha', k, lado };
+    }
+  } else {
+    const f = planta.foco;
+    if (perto([f.x0 * IW, f.y0 * IH])) return { tipo: 'foco', c: 0 };
+    if (perto([f.x1 * IW, f.y1 * IH])) return { tipo: 'foco', c: 1 };
+    for (const [id, p] of Object.entries(planta.pontos)) if (perto([p[0] * IW, p[1] * IH], 14)) return { tipo: 'ponto', id };
+  }
+  return null;
+}
+
+palco.addEventListener('pointerdown', (e) => {
+  palco.setPointerCapture(e.pointerId);
+  const alvo = alvoEm(e.clientX, e.clientY);
+  if (alvo) { pega = alvo; if (alvo.tipo === 'ponto') { planta.sel = alvo.id; listaComodos(); } return; }
+  if (modo === 'planta' && planta.sel) {
+    const [ix, iy] = naImagem(e.clientX, e.clientY);
+    if (ix >= 0 && iy >= 0 && ix <= IW && iy <= IH) {
+      planta.pontos[planta.sel] = [ix / IW, iy / IH];
+      pega = { tipo: 'ponto', id: planta.sel };
+      listaComodos(); desenha(); return;
+    }
+  }
+  pega = { tipo: 'pan', x: e.clientX, y: e.clientY, vx: vista.x, vy: vista.y };
+  palco.classList.add('arrastando');
+});
+palco.addEventListener('pointermove', (e) => {
+  if (!pega) { palco.style.cursor = alvoEm(e.clientX, e.clientY) ? 'move' : ''; return; }
+  const [ix, iy] = naImagem(e.clientX, e.clientY);
+  const cx = Math.min(Math.max(ix, 0), IW), cy = Math.min(Math.max(iy, 0), IH);
+  if (pega.tipo === 'pan') { vista.x = pega.vx + e.clientX - pega.x; vista.y = pega.vy + e.clientY - pega.y; }
+  else if (pega.tipo === 'linha') {
+    andares.linhas[pega.k][pega.lado] = [cx, cy];
+    if ($('#igual').checked) distribui(true);
+  } else if (pega.tipo === 'foco') {
+    const f = planta.foco;
+    if (pega.c === 0) { f.x0 = cx / IW; f.y0 = cy / IH; } else { f.x1 = cx / IW; f.y1 = cy / IH; }
+  } else if (pega.tipo === 'ponto') planta.pontos[pega.id] = [cx / IW, cy / IH];
+  desenha();
+});
+const solta = () => { pega = null; palco.classList.remove('arrastando'); };
+palco.addEventListener('pointerup', solta);
+palco.addEventListener('pointercancel', solta);
+palco.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const r = tela.getBoundingClientRect();
+  const k = Math.exp(-e.deltaY * 0.0015);
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  vista.x = px - (px - vista.x) * k; vista.y = py - (py - vista.y) * k; vista.s *= k;
+  desenha();
+}, { passive: false });
+addEventListener('resize', () => { cabe(); desenha(); });
+
+// ---------- modos ----------
+async function abre(m, tip) {
+  modo = m;
+  document.querySelectorAll('.aba').forEach((b) => b.setAttribute('aria-selected', b.dataset.modo === (tip ?? m)));
+  $('#painel-andares').hidden = m !== 'andares';
+  $('#painel-planta').hidden = m !== 'planta';
+  fala('');
+  if (m === 'andares') {
+    img = await carrega(`/img/fachada?${Date.now()}`);
+    [IW, IH] = [img.naturalWidth, img.naturalHeight];
+    const salvo = D.linhas;
+    $('#primeiro').value = salvo?.primeiro ?? D.predio.primeiro;
+    $('#ultimo').value = salvo ? salvo.primeiro + salvo.linhas.length - 2 : D.predio.ultimo;
+    if (salvo) andares.linhas = salvo.linhas; else distribui(false);
+  } else {
+    planta.tip = tip;
+    img = await carrega(`/img/corte/${tip}?${Date.now()}`);
+    [IW, IH] = [img.naturalWidth, img.naturalHeight];
+    planta.foco = { ...(D.hotspots.foco?.[tip] ?? { x0: 0.08, y0: 0.15, x1: 0.72, y1: 0.85 }) };
+    // solo los espacios de la lista actual (un punto de un espacio que salió de la lista no vuelve)
+    const ids = D.tipologias[tip].comodos.map(([id]) => id);
+    planta.pontos = Object.fromEntries(Object.entries(D.hotspots[tip] ?? {}).filter(([id]) => ids.includes(id)));
+    planta.sel = D.tipologias[tip].comodos.find(([id]) => !planta.pontos[id])?.[0] ?? null;
+    $('#titulo-planta').textContent = `La planta: ${D.tipologias[tip].nome}`;
+    listaComodos();
+  }
+  cabe(); desenha();
+}
+
+$('#primeiro').oninput = $('#ultimo').oninput = () => { distribui(true); desenha(); };
+$('#igual').onchange = () => { if ($('#igual').checked) distribui(true); desenha(); };
+$('#redistribui').onclick = () => { distribui(true); desenha(); };
+$('#salva-andares').onclick = async () => {
+  fala('Guardando y generando el mapa…');
+  const r = await fetch('/andares', { method: 'POST', body: JSON.stringify({ linhas: andares.linhas.map((l) => ({ e: l.e.map(Math.round), d: l.d.map(Math.round) })), primeiro: +$('#primeiro').value }) });
+  const t = await r.text();
+  fala(r.ok ? `Guardado.\n${t}\n\nPuedes volver a la conversación.` : t, r.ok ? 'ok' : 'erro');
+};
+$('#salva-planta').onclick = async () => {
+  const f = planta.foco, r4 = (v) => Math.round(v * 1e4) / 1e4;
+  const foco = { x0: r4(Math.min(f.x0, f.x1)), y0: r4(Math.min(f.y0, f.y1)), x1: r4(Math.max(f.x0, f.x1)), y1: r4(Math.max(f.y0, f.y1)) };
+  const pontos = Object.fromEntries(Object.entries(planta.pontos).map(([k, p]) => [k, p.map(r4)]));
+  const falta = D.tipologias[planta.tip].comodos.filter(([id]) => !pontos[id]).map(([, n]) => n);
+  const nomes = Object.fromEntries(D.tipologias[planta.tip].comodos);
+  const r = await fetch(`/planta/${planta.tip}`, { method: 'POST', body: JSON.stringify({ foco, pontos, nomes }) });
+  const t = await r.text();
+  fala(r.ok ? `Guardado.\n${t}${falta.length ? `\nSin punto: ${falta.join(', ')}` : ''}\n\nPuedes volver a la conversación.` : t, r.ok ? 'ok' : 'erro');
+};
+
+(async () => {
+  D = await (await fetch('/dados')).json();
+  const abas = $('#abas');
+  const aba = (rot, m, tip, pode) => {
+    const b = document.createElement('button');
+    b.className = 'aba'; b.type = 'button'; b.textContent = rot; b.dataset.modo = tip ?? m; b.disabled = !pode;
+    b.onclick = () => abre(m, tip);
+    abas.append(b);
+  };
+  aba('Pisos', 'andares', null, D.temFachada);
+  for (const [id, t] of Object.entries(D.tipologias)) aba(`Planta: ${t.nome}`, 'planta', id, t.temCorte);
+  if (D.temFachada) abre('andares');
+  else {
+    const primeira = Object.entries(D.tipologias).find(([, t]) => t.temCorte);
+    if (primeira) abre('planta', primeira[0]);
+    else fala('Todavía no hay ninguna imagen preparada. Corre antes: npm run prepara -- fachada <imagen> (o corte).', 'erro');
+  }
+})();
+</script>
+</body>
+</html>

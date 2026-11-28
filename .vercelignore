@@ -1,0 +1,5 @@
+dist/
+entrada/
+arquivos/
+fonte/demo/
+.env*
