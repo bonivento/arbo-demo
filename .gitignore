@@ -3,16 +3,18 @@ dist
 .vercel
 .env*
 .DS_Store
-# renders do Blender (refeitos pelos scripts de fonte/)
-fonte/render/
-fonte/*.blend1
-fonte/predio-exemplo.blend
+__MACOSX/
 __pycache__/
-# o que o `npm run prepara` tirou do site (a torre, o voo e a maquete do prédio da demo)
-fonte/demo/
 
-.vercel
-.env*
+# Confidencial: el plano arquitectónico en PDF nunca entra al repositorio (es público)
+*.pdf
 
-# material de entrada (imágenes del tour, renders intermedios): pesado y se rehace
+# Pesados que no se publican o se rehacen
+assets/360/**/*.jpg
+herramientas/video-originales/
 entrada/
+fonte/
+
+# La entrega original del equipo (ya copiada a la raíz)
+COSTA SERRANA/
+COSTA SERRANA.zip

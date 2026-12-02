@@ -1,0 +1,59 @@
+{ "unidad": "306", "tipo": "C", "tour": "t1-c-58",
+  "muebles": [
+    { "tipo": "lavadora", "x": 31.56, "y": 12.62, "mira": "abajo", "torre": true },
+    { "tipo": "nevera", "x": 32.59, "y": 12.88, "mira": "abajo" },
+    { "tipo": "cocina", "x": 32.16, "y": 14.54, "mira": "arriba", "w": 2.06, "estufa": [31.56, 14.53], "lavaplatos": [32.75, 14.49], "altos": false },
+    { "tipo": "barra", "x": 32.16, "y": 15.01, "mira": "abajo", "w": 2.06, "d": 0.32, "bancos": 3 },
+    { "tipo": "lampara_colgante", "x": 31.65, "y": 14.95 },
+    { "tipo": "lampara_colgante", "x": 32.16, "y": 14.95 },
+    { "tipo": "lampara_colgante", "x": 32.67, "y": 14.95 },
+
+    { "tipo": "sofa", "x": 31.59, "y": 16.9, "mira": "derecha", "w": 1.8 },
+    { "tipo": "mesa_centro", "x": 32.6, "y": 16.9, "mira": "derecha", "w": 0.9, "d": 0.6, "forma": "rect" },
+    { "tipo": "alfombra", "x": 32.45, "y": 16.9, "mira": "derecha", "w": 2.3, "d": 1.9 },
+    { "tipo": "mueble_tv", "x": 33.98, "y": 16.95, "mira": "izquierda", "w": 1.4 },
+    { "tipo": "sillon", "x": 32.5, "y": 17.75, "rot": 215 },
+    { "tipo": "lampara_pie", "x": 31.32, "y": 18.0 },
+    { "tipo": "planta", "x": 31.36, "y": 15.8, "alto": 1.4, "especie": "ficus" },
+
+    { "tipo": "closet", "x": 34.6, "y": 17.31, "mira": "derecha", "w": 1.74, "d": 0.54 },
+    { "tipo": "cama", "x": 36.3, "y": 17.15, "mira": "arriba", "w": 1.6 },
+    { "tipo": "mesa_noche", "x": 35.2, "y": 17.98, "mira": "arriba" },
+    { "tipo": "mesa_noche", "x": 37.4, "y": 17.98, "mira": "arriba" },
+    { "tipo": "alfombra", "x": 36.3, "y": 16.9, "mira": "arriba", "w": 2.4, "d": 1.9 },
+    { "tipo": "planta", "x": 38.05, "y": 16.3, "alto": 1.5, "especie": "palma" },
+
+    { "tipo": "inodoro", "x": 35.51, "y": 13.37, "mira": "arriba" },
+    { "tipo": "lavamanos", "x": 34.74, "y": 13.47, "mira": "arriba", "w": 0.76 },
+    { "tipo": "ducha", "x": 36.4, "y": 12.99, "mira": "izquierda", "w": 1.44, "d": 0.98, "vidrio": ["izquierda"] },
+    { "tipo": "inodoro", "x": 34.71, "y": 14.2, "mira": "abajo" },
+    { "tipo": "lavamanos", "x": 35.51, "y": 14.08, "mira": "abajo", "w": 0.8 },
+    { "tipo": "ducha", "x": 36.41, "y": 14.57, "mira": "izquierda", "w": 1.42, "d": 0.95, "vidrio": ["izquierda"] },
+
+    { "tipo": "sillon_exterior", "x": 37.5, "y": 13.0, "mira": "derecha" },
+    { "tipo": "mesa_exterior", "x": 37.5, "y": 13.64, "w": 0.45, "d": 0.45 },
+    { "tipo": "sillon_exterior", "x": 37.5, "y": 14.27, "mira": "derecha" },
+    { "tipo": "planta", "x": 38.17, "y": 14.95, "alto": 1.2, "especie": "arbusto" },
+
+    { "tipo": "jacuzzi", "x": 34.65, "y": 19.55, "w": 1.6 },
+    { "tipo": "sofa_exterior", "x": 33.03, "y": 20.58, "rot": 157.3, "w": 1.6 },
+    { "tipo": "mesa_exterior", "x": 32.7, "y": 19.7, "w": 0.5, "d": 0.5 },
+    { "tipo": "sillon_exterior", "x": 32.0, "y": 19.5, "rot": 310 },
+    { "tipo": "planta", "x": 31.42, "y": 19.35, "alto": 1.6, "especie": "palma" },
+    { "tipo": "planta", "x": 35.7, "y": 19.3, "alto": 1.1, "especie": "monstera" }
+  ],
+  "cuartos": [
+    { "grupo": "Entrada", "x": 33.7, "y": 13.6 },
+    { "grupo": "Cocina", "x": 32.2, "y": 13.75 },
+    { "grupo": "Sala-comedor", "x": 33.3, "y": 15.9 },
+    { "grupo": "Sala junto al balcón", "x": 33.35, "y": 17.85 },
+    { "grupo": "Alcoba principal", "x": 35.9, "y": 15.8 },
+    { "grupo": "Baño de la alcoba principal", "x": 35.3, "y": 14.75 },
+    { "grupo": "Baño social", "x": 35.1, "y": 12.8 },
+    { "grupo": "Balcón con jacuzzi", "x": 33.4, "y": 19.0 },
+    { "grupo": "Jacuzzi del balcón", "x": 33.72, "y": 19.45 },
+    { "grupo": "Balcón", "x": 31.75, "y": 20.3 },
+    { "grupo": "Balcón de la alcoba principal", "x": 37.6, "y": 15.0 }
+  ],
+  "notas": "Baño 1 (abajo, puerta hacia la alcoba) = Baño de la alcoba principal; Baño 2 (arriba, puerta al hall de entrada) = Baño social. Balcón de la alcoba principal = balcón lateral derecho (x 37.05-38.6, y 12.55-15.35), su puerta batiente sale de la alcoba en y 15.35. Cocina = península sin muro atrás (gabinetes miran a la cocina, barra con 3 bancos hacia la sala). Puerta corrediza de la sala: hoja móvil a la derecha (x 32.9-34.2), se dejó libre. Jacuzzi a la derecha del balcón inferior; sofá exterior paralelo al borde inclinado (rot 157.3)."
+}

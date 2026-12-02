@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>html,body{margin:0;height:100%;background:#000}#v{position:absolute;inset:0}#p{position:absolute;inset:0;pointer-events:none}</style>
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.min.js" } }</script></head>
+<body><div id="v"></div><div id="p"></div>
+<script type="module">
+import { Visor360 } from './js/visor360.js';
+const q = new URLSearchParams(location.search);
+const m = await (await fetch('assets/360/manifest.json')).json();
+const tour = m.tours[q.get('tour') || 't1-c-58'];
+console.log('[t] manifest ok');
+const v = new Visor360(document.getElementById('v'), document.getElementById('p'));
+if (q.get('calidad')) v.calidad = q.get('calidad');
+document.getElementById('p').style.display = q.has('sinpuntos') ? 'none' : '';
+const p = await v.abrir(tour, q.get('pano') || tour.orden[0], {});
+console.log('[t] abierto', p.key, v.calidad);
+v.activo = true; v.yaw = (+q.get('yaw') || 0) * Math.PI / 180; v.pitch = (+q.get('pitch') || 0) * Math.PI / 180; v.fov = +(q.get('fov') || 75);
+(function f(){ requestAnimationFrame(f); v.cuadro(); })();
+</script></body></html>

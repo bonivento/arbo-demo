@@ -1,5 +1,17 @@
+*.pdf
+herramientas/
+assets/web/
+assets/base/
+assets/render/hero-*.jpg
+assets/360/**/*.jpg
+assets/planos/render/recortes*.json
+README.md
+CLAUDE.md
+abrir-local.command
+node_modules/
 dist/
 entrada/
-arquivos/
-fonte/demo/
+fonte/
+COSTA SERRANA/
+COSTA SERRANA.zip
 .env*

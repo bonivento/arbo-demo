@@ -1,0 +1,198 @@
+{
+ "unidad": "302",
+ "tipo": "B",
+ "tour": "t1-b-35",
+ "muebles": [
+  {
+   "tipo": "cama",
+   "x": 15.59,
+   "y": 5.75,
+   "mira": "derecha",
+   "w": 1.6
+  },
+  {
+   "tipo": "mesa_noche",
+   "x": 14.74,
+   "y": 4.705,
+   "mira": "derecha"
+  },
+  {
+   "tipo": "mesa_noche",
+   "x": 14.74,
+   "y": 6.795,
+   "mira": "derecha"
+  },
+  {
+   "tipo": "alfombra",
+   "x": 16.05,
+   "y": 5.75,
+   "mira": "derecha",
+   "w": 2.3,
+   "d": 2.1,
+   "forma": "rect"
+  },
+  {
+   "tipo": "mueble_tv",
+   "x": 18.22,
+   "y": 5.96,
+   "mira": "izquierda",
+   "w": 1.6
+  },
+  {
+   "tipo": "estante",
+   "x": 18.055,
+   "y": 4.83,
+   "mira": "izquierda",
+   "w": 0.6
+  },
+  {
+   "tipo": "planta",
+   "x": 18.0,
+   "y": 4.3,
+   "especie": "ficus",
+   "alto": 1.1
+  },
+  {
+   "tipo": "planta",
+   "x": 18.1,
+   "y": 7.02,
+   "especie": "arbusto",
+   "alto": 0.8
+  },
+  {
+   "tipo": "closet",
+   "x": 15.56,
+   "y": 7.585,
+   "mira": "arriba",
+   "w": 2.04,
+   "d": 0.55
+  },
+  {
+   "tipo": "nevera",
+   "x": 18.07,
+   "y": 7.93,
+   "mira": "izquierda"
+  },
+  {
+   "tipo": "cocina",
+   "x": 17.92,
+   "y": 9.42,
+   "mira": "izquierda",
+   "w": 1.98,
+   "estufa": [
+    17.95,
+    10.01
+   ],
+   "lavaplatos": [
+    17.94,
+    8.83
+   ],
+   "altos": true
+  },
+  {
+   "tipo": "lavadora",
+   "x": 16.11,
+   "y": 9.96,
+   "mira": "derecha",
+   "torre": true
+  },
+  {
+   "tipo": "inodoro",
+   "x": 14.94,
+   "y": 8.335,
+   "mira": "abajo"
+  },
+  {
+   "tipo": "lavamanos",
+   "x": 15.73,
+   "y": 8.24,
+   "mira": "abajo",
+   "w": 0.7
+  },
+  {
+   "tipo": "ducha",
+   "x": 15.045,
+   "y": 9.897,
+   "mira": "arriba",
+   "w": 1.0,
+   "d": 1.03,
+   "vidrio": [
+    "arriba"
+   ]
+  },
+  {
+   "tipo": "jacuzzi",
+   "x": 15.22,
+   "y": 3.14,
+   "w": 1.5,
+   "mira": "derecha"
+  },
+  {
+   "tipo": "sillon_exterior",
+   "x": 17.56,
+   "y": 2.36,
+   "rot": 45
+  },
+  {
+   "tipo": "sillon_exterior",
+   "x": 16.44,
+   "y": 2.12,
+   "rot": 330
+  },
+  {
+   "tipo": "mesa_exterior",
+   "x": 16.98,
+   "y": 2.82
+  },
+  {
+   "tipo": "planta",
+   "x": 17.0,
+   "y": 1.75,
+   "especie": "ficus",
+   "alto": 1.0
+  },
+  {
+   "tipo": "puff",
+   "x": 16.93,
+   "y": 5.75
+  }
+ ],
+ "cuartos": [
+  {
+   "grupo": "Entrada y cocina",
+   "x": 17.12,
+   "y": 9.25
+  },
+  {
+   "grupo": "Sala y alcoba",
+   "x": 17.35,
+   "y": 6.3
+  },
+  {
+   "grupo": "Alcoba y acceso al balcón",
+   "x": 17.05,
+   "y": 4.55
+  },
+  {
+   "grupo": "Alcoba",
+   "x": 15.8,
+   "y": 6.98
+  },
+  {
+   "grupo": "Baño",
+   "x": 15.35,
+   "y": 8.95
+  },
+  {
+   "grupo": "Balcón con jacuzzi",
+   "x": 17.15,
+   "y": 3.5
+  },
+  {
+   "grupo": "Jacuzzi del balcón",
+   "x": 16.5,
+   "y": 3.25
+  }
+ ],
+ "notas": "Estudio tipo B. Cama con cabecera al muro izquierdo, TV en el muro derecho frente a la cama, puff a los pies. Lavamanos de 0.70 m sobre su símbolo, contra el muro del fondo del baño. Cocineta lineal sin barra (no hay voladizo para bancos); sillón de lectura omitido para no bloquear el paso de 1 m entre la cama y la TV hacia la puerta corrediza."
+}

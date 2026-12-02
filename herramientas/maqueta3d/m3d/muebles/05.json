@@ -1,0 +1,328 @@
+{
+ "unidad": "305",
+ "tipo": "C1",
+ "tour": "t1-c-58",
+ "muebles": [
+  {
+   "tipo": "sofa",
+   "x": 31.68,
+   "y": 5.25,
+   "mira": "derecha",
+   "w": 1.8
+  },
+  {
+   "tipo": "lampara_pie",
+   "x": 31.45,
+   "y": 4.15
+  },
+  {
+   "tipo": "planta",
+   "x": 32.45,
+   "y": 4.3,
+   "alto": 0.9,
+   "especie": "arbusto"
+  },
+  {
+   "tipo": "mesa_centro",
+   "x": 32.77,
+   "y": 5.25,
+   "mira": "derecha",
+   "w": 0.9,
+   "d": 0.5,
+   "forma": "rect"
+  },
+  {
+   "tipo": "alfombra",
+   "x": 32.75,
+   "y": 5.25,
+   "mira": "abajo",
+   "w": 1.7,
+   "d": 1.8
+  },
+  {
+   "tipo": "mueble_tv",
+   "x": 34.03,
+   "y": 5.1,
+   "mira": "izquierda",
+   "w": 1.5
+  },
+  {
+   "tipo": "cocina",
+   "x": 32.215,
+   "y": 8.235,
+   "mira": "arriba",
+   "w": 2.03,
+   "estufa": [
+    31.59,
+    8.24
+   ],
+   "lavaplatos": [
+    32.84,
+    8.22
+   ],
+   "altos": true
+  },
+  {
+   "tipo": "barra",
+   "x": 32.18,
+   "y": 6.88,
+   "mira": "arriba",
+   "w": 2.0,
+   "d": 0.4,
+   "bancos": 3
+  },
+  {
+   "tipo": "lampara_colgante",
+   "x": 31.7,
+   "y": 6.88
+  },
+  {
+   "tipo": "lampara_colgante",
+   "x": 32.215,
+   "y": 6.88
+  },
+  {
+   "tipo": "lampara_colgante",
+   "x": 32.73,
+   "y": 6.88
+  },
+  {
+   "tipo": "nevera",
+   "x": 34.85,
+   "y": 7.51,
+   "mira": "izquierda"
+  },
+  {
+   "tipo": "lavadora",
+   "x": 34.94,
+   "y": 8.49,
+   "mira": "izquierda",
+   "torre": true
+  },
+  {
+   "tipo": "lavamanos",
+   "x": 31.395,
+   "y": 9.11,
+   "mira": "derecha",
+   "w": 0.78
+  },
+  {
+   "tipo": "inodoro",
+   "x": 32.7,
+   "y": 9.95,
+   "mira": "arriba"
+  },
+  {
+   "tipo": "ducha",
+   "x": 31.84,
+   "y": 9.905,
+   "mira": "derecha",
+   "w": 0.78,
+   "d": 0.84,
+   "vidrio": [
+    "arriba",
+    "derecha"
+   ]
+  },
+  {
+   "tipo": "ducha",
+   "x": 35.875,
+   "y": 7.63,
+   "mira": "derecha",
+   "w": 1.05,
+   "d": 1.0,
+   "vidrio": [
+    "derecha"
+   ]
+  },
+  {
+   "tipo": "lavamanos",
+   "x": 36.875,
+   "y": 7.915,
+   "mira": "arriba",
+   "w": 0.8
+  },
+  {
+   "tipo": "inodoro",
+   "x": 37.993,
+   "y": 7.475,
+   "mira": "izquierda"
+  },
+  {
+   "tipo": "closet",
+   "x": 34.63,
+   "y": 5.152,
+   "mira": "derecha",
+   "w": 1.59,
+   "d": 0.55
+  },
+  {
+   "tipo": "cama",
+   "x": 36.65,
+   "y": 5.405,
+   "mira": "abajo",
+   "w": 1.4
+  },
+  {
+   "tipo": "mesa_noche",
+   "x": 35.725,
+   "y": 4.555,
+   "mira": "abajo"
+  },
+  {
+   "tipo": "mesa_noche",
+   "x": 37.575,
+   "y": 4.555,
+   "mira": "abajo"
+  },
+  {
+   "tipo": "alfombra",
+   "x": 36.65,
+   "y": 5.85,
+   "mira": "abajo",
+   "w": 2.3,
+   "d": 1.8
+  },
+  {
+   "tipo": "planta",
+   "x": 37.9,
+   "y": 6.5,
+   "alto": 1.3,
+   "especie": "ficus"
+  },
+  {
+   "tipo": "closet",
+   "x": 36.07,
+   "y": 8.6,
+   "mira": "abajo",
+   "w": 1.23,
+   "d": 0.55
+  },
+  {
+   "tipo": "escritorio",
+   "x": 37.8,
+   "y": 9.17,
+   "rot": 101.6,
+   "w": 1.2
+  },
+  {
+   "tipo": "estante",
+   "x": 36.825,
+   "y": 10.125,
+   "mira": "arriba",
+   "w": 1.25
+  },
+  {
+   "tipo": "planta",
+   "x": 37.68,
+   "y": 10.02,
+   "alto": 0.8,
+   "especie": "arbusto"
+  },
+  {
+   "tipo": "alfombra",
+   "x": 37.33,
+   "y": 9.07,
+   "w": 1.3,
+   "d": 1.3,
+   "forma": "redonda"
+  },
+  {
+   "tipo": "jacuzzi",
+   "x": 34.68,
+   "y": 2.98,
+   "w": 1.6,
+   "mira": "izquierda"
+  },
+  {
+   "tipo": "sofa_exterior",
+   "x": 31.73,
+   "y": 3.08,
+   "mira": "derecha",
+   "w": 1.4
+  },
+  {
+   "tipo": "mesa_exterior",
+   "x": 32.68,
+   "y": 3.08
+  },
+  {
+   "tipo": "sillon_exterior",
+   "x": 32.9,
+   "y": 2.1,
+   "rot": 15
+  },
+  {
+   "tipo": "planta",
+   "x": 32.5,
+   "y": 1.56,
+   "alto": 0.6,
+   "especie": "arbusto"
+  },
+  {
+   "tipo": "planta",
+   "x": 33.72,
+   "y": 2.12,
+   "alto": 1.4,
+   "especie": "palma"
+  }
+ ],
+ "cuartos": [
+  {
+   "grupo": "Entrada",
+   "x": 33.73,
+   "y": 9.55
+  },
+  {
+   "grupo": "Sala-comedor",
+   "x": 33.55,
+   "y": 6.3
+  },
+  {
+   "grupo": "Sala junto al balcón",
+   "x": 33.4,
+   "y": 4.45
+  },
+  {
+   "grupo": "Cocina",
+   "x": 32.3,
+   "y": 7.5
+  },
+  {
+   "grupo": "Alcoba principal",
+   "x": 35.4,
+   "y": 5.6
+  },
+  {
+   "grupo": "Baño de la alcoba principal",
+   "x": 37.15,
+   "y": 7.38
+  },
+  {
+   "grupo": "Baño social",
+   "x": 32.15,
+   "y": 9.15
+  },
+  {
+   "grupo": "Balcón con jacuzzi",
+   "x": 32.35,
+   "y": 2.55
+  },
+  {
+   "grupo": "Balcón",
+   "x": 33.05,
+   "y": 3.45
+  },
+  {
+   "grupo": "Jacuzzi del balcón",
+   "x": 33.75,
+   "y": 3.72
+  },
+  {
+   "grupo": "Balcón de la alcoba principal",
+   "x": 35.75,
+   "y": 3.2
+  }
+ ],
+ "notas": "Baño 1 (derecha, puerta corrediza desde la alcoba) = Baño de la alcoba principal; Baño 2 (junto a cocina, puerta al hall de entrada) = Baño social. La alcoba no tiene balcón propio: 'Balcón de la alcoba principal' se ubicó en el extremo derecho del balcón cubierto, el más cercano a la alcoba. Barra = mesón angosto dibujado en el plano entre sala y cocina (bancos hacia la sala). Espacio disponible amoblado como estudio (escritorio paralelo a la fachada inclinada, estante, closet en el nicho punteado). Muro de la fachada derecha es vidrio inclinado: escritorio con rot intermedia. La ducha del Baño social cubre la bandeja del plano (x 31.42-32.26, y 9.52-10.30); el checker marca 0.04 m² contra un 'muro' delgado en y 9.99-10.09 (x 31.2-31.86) que en el CAD es la línea de la REJILLA VENTIL., no un muro real."
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Costa Serrana · Elige tu piso</title>
+<meta name="description" content="Costa Serrana, Santa Marta: pasa el cursor por las torres, elige tu piso y entra a tu apartamento en 360°. Aparta-suites entre la Sierra Nevada y el mar Caribe." />
+<meta name="theme-color" content="#0b1012" />
+<meta property="og:title" content="Costa Serrana · Elige tu piso y entra a tu apartamento" />
+<meta property="og:description" content="Aparta-suites en Bello Horizonte, Santa Marta. Recorre las torres y los apartamentos en 360°." />
+<meta property="og:image" content="assets/marca/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/marca/logo-verde.png" />
+<link rel="preload" as="image" href="assets/render/oficial/torres-noche-2560.webp" media="(min-width: 1000px), (min-width: 500px) and (min-resolution: 2dppx)" />
+<link rel="preload" as="image" href="assets/render/oficial/torres-noche-1280.webp" media="(max-width: 999px) and (max-resolution: 1.99dppx), (max-width: 499px)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/app.css" />
+<script src="vendor/gsap.min.js"></script>
+<script src="datos.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="intro__c">
+    <img class="intro__logo" src="assets/marca/logo-verde.png" alt="" />
+    <p class="intro__t">Costa <i>Serrana</i></p>
+    <div id="carga"><i></i></div>
+    <p class="intro__s">Santa Marta · Bello Horizonte</p>
+  </div>
+</div>
+
+<canvas id="portada" aria-label="Las dos torres de Costa Serrana al anochecer. Pasa el cursor por un piso y haz clic para verlo."></canvas>
+
+<section id="vpiso" aria-label="Distribución del piso">
+  <div class="vp__escena"><div class="vp__mesa"></div></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="vpSombra" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="18"/><feOffset dy="26"/></filter>
+    <pattern id="vpRayas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#ddd5c8"/><line x1="0" y1="0" x2="0" y2="16" stroke="#cbc1b1" stroke-width="5"/></pattern>
+  </defs></svg>
+  <div class="vp__ui">
+    <div class="vp__tit"></div>
+    <button class="vp__volver" id="vpVolver">← Ver fachada</button>
+    <div class="vp__modos vidrio" role="tablist" aria-label="Modo de vista"><button data-modo="plano" role="tab">Ver plano</button><button data-modo="maqueta" class="on" role="tab">Maqueta</button></div>
+    <div class="vp__leyenda"><span><i style="background:#5BC79A"></i>Disponible</span><span><i style="background:#E8B54F"></i>Reservado</span><span><i style="background:#7E858B"></i>Vendido</span></div>
+  </div>
+</section>
+
+<header class="top">
+  <a class="marca vidrio" href="./" aria-label="Costa Serrana, inicio">
+    <img src="assets/marca/logo-verde.png" alt="" />
+    <span><b>Costa Serrana</b><small>Bello Horizonte · Santa Marta</small></span>
+  </a>
+  <nav class="acciones-top">
+    <button class="vidrio pill" id="bPent" title="Ir al piso más alto">Subir al penthouse ↑</button>
+    <a class="btn btn--luz pill" id="cta" target="_blank" rel="noopener">Agendar visita</a>
+  </nav>
+</header>
+<div id="demo" class="vidrio" hidden>● Disponibilidad de ejemplo</div>
+
+<aside id="ascensor" class="vidrio" aria-label="Elegir piso">
+  <div class="asc__torres" role="tablist">
+    <button class="on" data-torre="1" role="tab">Torre 1</button>
+    <button data-torre="2" role="tab">Torre 2</button>
+  </div>
+  <div class="asc__h"><span>Piso</span><span>Disp.</span></div>
+  <div class="asc__l" id="ascL"></div>
+</aside>
+
+<section id="titular">
+  <p class="ey">Preventa · Santa Marta</p>
+  <h1>Entre la Sierra Nevada y <i>el mar Caribe</i></h1>
+  <p class="pista"><i></i><span class="pc">Pasa el cursor por un piso y elige el tuyo</span><span class="mv">Toca un piso para verlo</span></p>
+</section>
+
+<div id="tip" class="vidrio" role="status"></div>
+
+<section id="panel" class="vidrio" aria-label="Información">
+  <button id="pCerrar" class="cerrar" aria-label="Cerrar">×</button>
+  <div class="p__scroll" id="pBody"></div>
+  <div class="p__acc" id="pAcc" hidden></div>
+</section>
+
+<div id="dentro" aria-label="Recorrido 360 del apartamento">
+  <div id="visor"></div>
+  <div id="puntos"></div>
+  <div id="dVista"><div class="dv__tit" id="dvTit"></div><div class="dv__lienzo" id="dvLienzo"></div></div>
+  <div class="d__top">
+    <button class="btn btn--linea vidrio" id="dSalir">← Volver <span class="kbd">Esc</span></button>
+    <div class="d__tit vidrio" id="dTit"></div>
+    <div class="d__der">
+      <div class="d__vistas vidrio" role="tablist" aria-label="Vista del apartamento"><button data-dv="360" class="on">360°</button><button data-dv="plano">Plano</button><button data-dv="maqueta">Maqueta</button></div>
+      <button class="btn btn--linea vidrio" id="dMar">Mirar el mar</button>
+      <button class="btn btn--luz" id="dPent">Subir al penthouse ↑</button>
+    </div>
+  </div>
+  <div class="d__cuarto" id="dCuarto"></div>
+  <figure class="d__plano" id="dPlano" hidden></figure>
+  <div class="d__hint vidrio" id="dHint" role="status"><span class="d__gesto" aria-hidden="true"><i class="d__onda"></i><i class="d__dedo"></i></span><span><b>Arrastra</b> para mirar<span class="d__pista2"> · <b>toca el piso</b> para caminar</span></span></div>
+  <nav class="d__cuartos vidrio" id="dCuartos" aria-label="Espacios del apartamento"></nav>
+  <nav class="d__nav vidrio" id="dNav" aria-label="Recorrido" hidden>
+    <button class="d__flecha" id="dAnt" type="button" aria-label="Espacio anterior"><span aria-hidden="true">‹</span><em>Anterior</em></button>
+    <button class="d__aqui" id="dAqui" type="button" aria-expanded="false" aria-controls="dCuartos" aria-label="Elegir espacio"><b id="dAquiN"></b><small id="dAquiI"></small></button>
+    <button class="d__flecha d__flecha--sig" id="dSig" type="button" aria-label="Siguiente espacio"><em>Siguiente</em><span aria-hidden="true">›</span></button>
+    <button class="d__guia" id="dGuia" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-play" d="M8 5.5v13l10.5-6.5z"/><path class="ic-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>Recorrido guiado</span></button>
+  </nav>
+</div>
+
+<div id="contador" hidden><small>Subiendo</small><b>1</b><span>piso</span></div>
+<div id="velo"></div>
+<div id="destello"></div>
+<div id="toast" class="vidrio" role="status"></div>
+<div id="lb" role="dialog" aria-label="Imagen ampliada" tabindex="-1"><img alt="" /></div>
+
+<noscript><p class="noscript">Esta experiencia necesita JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

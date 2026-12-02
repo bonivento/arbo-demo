@@ -1,0 +1,26 @@
+{
+  "unidad": "302", "tipo": "B", "tour": "t1-b-35",
+  "muebles": [
+    { "tipo": "cama", "x": 15.62, "y": 5.62, "mira": "derecha", "w": 1.6 },
+    { "tipo": "mesa_noche", "x": 14.80, "y": 4.52, "mira": "derecha" },
+    { "tipo": "mesa_noche", "x": 14.80, "y": 6.72, "mira": "derecha" },
+    { "tipo": "alfombra", "x": 16.25, "y": 5.62, "w": 2.3, "d": 1.9, "mira": "derecha" },
+    { "tipo": "mueble_tv", "x": 18.07, "y": 5.62, "mira": "izquierda", "w": 1.6 },
+    { "tipo": "closet", "x": 15.55, "y": 7.57, "mira": "arriba", "w": 1.95, "d": 0.5 },
+    { "tipo": "nevera", "x": 17.93, "y": 7.95, "mira": "izquierda" },
+    { "tipo": "cocina", "x": 17.97, "y": 9.42, "mira": "izquierda", "w": 2.0, "estufa": [17.95, 10.02], "lavaplatos": [17.95, 8.82], "altos": true },
+    { "tipo": "inodoro", "x": 15.05, "y": 8.33, "mira": "abajo" },
+    { "tipo": "lavamanos", "x": 15.78, "y": 8.16, "mira": "abajo", "w": 0.6 },
+    { "tipo": "ducha", "x": 15.03, "y": 9.88, "mira": "arriba", "w": 0.92, "d": 1.1, "vidrio": ["arriba"] },
+    { "tipo": "lavadora", "x": 16.07, "y": 9.95, "mira": "derecha", "torre": true },
+    { "tipo": "jacuzzi", "x": 15.55, "y": 2.95, "w": 1.5 },
+    { "tipo": "sillon_exterior", "x": 17.35, "y": 3.25, "rot": 45 },
+    { "tipo": "planta", "x": 17.95, "y": 2.55, "alto": 1.3, "especie": "palma" }
+  ],
+  "cuartos": [
+    { "grupo": "Entrada y cocina", "x": 17.0, "y": 9.6 },
+    { "grupo": "Alcoba", "x": 17.2, "y": 6.3 },
+    { "grupo": "Baño", "x": 15.6, "y": 8.9 },
+    { "grupo": "Balcón con jacuzzi", "x": 16.8, "y": 3.3 }
+  ]
+}
