@@ -341,6 +341,28 @@ body.volando .top,body.volando #ascensor,body.volando #titular,body.volando #dem
 @media (max-width: 600px){ .vp__pin span{font-size:10.5px;padding:3px 8px} .vp__pin span i{width:6px;height:6px} }
 
 /* =====================================================================
+   TORRE 2 · MAQUETA 3D EN VIVO (js/maqueta2.js)
+   ===================================================================== */
+#vpiso.t2g .vp__mesa{display:none}
+#vpiso:not(.t2g) .m2{display:none}
+.m2{position:absolute;inset:0;cursor:grab;touch-action:none}
+.m2.arrastrando{cursor:grabbing}
+.m2__gl{position:absolute;left:0;top:0;display:block}
+.m2__pins{position:absolute;inset:0;pointer-events:none}
+.m2__pin{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:inherit;pointer-events:auto;cursor:pointer;transition:opacity .3s;will-change:transform}
+.m2__pin span{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(12,17,19,.82);color:#fff;font:700 12px var(--sans);letter-spacing:.02em;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;transition:background .25s,border-color .25s}
+.m2__pin span i{width:7px;height:7px;border-radius:50%}
+.m2__pin small{font:600 10.5px var(--sans);color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0;transition:opacity .25s}
+.m2__pin.hover span,.m2__pin.sel span{background:rgba(242,211,160,.95);color:#1c1a16;border-color:#fff}
+.m2__pin.hover small,.m2__pin.sel small{opacity:1}
+.m2.con-hov .m2__pin:not(.hover):not(.sel){opacity:.45}
+.m2.arrastrando .m2__pin{opacity:.25}
+.m2__pista{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-size:11.5px;letter-spacing:.06em;color:var(--texto-3);pointer-events:none;transition:opacity .5s}
+.m2.giro .m2__pista{opacity:0}
+@media (max-width: 900px){ .m2__pista{display:none} }
+@media (max-width: 600px){ .m2__pin span{font-size:10.5px;padding:3px 8px} .m2__pin span i{width:6px;height:6px} }
+
+/* =====================================================================
    TORRE 1 · MAQUETA 3D AMOBLADA (js/maqueta.js)
    ===================================================================== */
 #vpiso.t1 .vp__mesa{display:none}

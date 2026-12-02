@@ -111,3 +111,9 @@ Los reels de referencia unen la fachada y el interior con videos encadenados, do
 3. Pon los MP4 en `assets/video/` y regístralos en `datos.js → videos`.
 
 `herramientas/maqueta-3d.html` es la maqueta 3D interna para generar tomas de cámara exactas: `?captura&cam=x,y,z&tgt=x,y,z&fov=40`.
+
+## Maqueta 3D del piso (Torre 2)
+
+La Torre 2 no tiene plano CAD ni renders de Blender, así que su maqueta se arma **en vivo con Three.js** (`js/maqueta2.js`): los renders oficiales de cada apartamento se apoyan sobre la losa en la distribución esquemática de siempre y sus muros se levantan en 3D. Se gira arrastrando; al pasar el cursor el apartamento se ilumina y el resto pasa a la noche; los vendidos se ven en gris y los reservados en ámbar. **Ver plano** vuelve a la vista cenital.
+
+Los muros salen de `assets/maqueta/t2/muros.json`, que se rehace con `herramientas/t2-muros.mjs` si cambian los renders (`T2-*-a.webp`). Sin WebGL, la Torre 2 usa la vista anterior. Cuando exista el plano CAD de la Torre 2, se puede renderizar en Blender como la Torre 1.
