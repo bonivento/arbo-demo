@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/landing.css" />
 <script src="vendor/gsap.min.js"></script>
 <script src="datos.js"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
@@ -117,7 +118,110 @@
 <div id="toast" class="vidrio" role="status"></div>
 <div id="lb" role="dialog" aria-label="Imagen ampliada" tabindex="-1"><img alt="" /></div>
 
+<button id="bajar" type="button" data-ir="proyecto"><span>Conoce el proyecto</span><i aria-hidden="true"></i></button>
+
+<!-- =====================================================================
+     LANDING: la información del proyecto, debajo de la portada (js/landing.js)
+     ===================================================================== -->
+<main id="landing">
+  <section class="l-sec l-intro" id="proyecto">
+    <p class="l-ey" data-rv>El proyecto</p>
+    <h2 class="l-frase" data-rv>Aparta-suites en <i>Bello Horizonte</i>, Santa Marta: entre la Sierra Nevada y el mar Caribe.</h2>
+    <ul class="l-cerca" data-rv id="lCerca"></ul>
+  </section>
+
+  <section class="l-sec l-destaque" id="ubicacion">
+    <figure class="l-destaque__f" data-rv>
+      <img src="assets/render/oficial/fachada-1920.webp" alt="Vista aérea de las dos torres de Costa Serrana junto a la vía, con los edificios de Bello Horizonte y el mar al fondo" width="1920" height="1080" loading="lazy" />
+      <figcaption class="l-nota">
+        <p class="l-ey">La ubicación</p>
+        <p id="lDir">Cra 4 #116 – 297, Bello Horizonte · Santa Marta</p>
+        <p class="l-edge" id="lEdge"></p>
+        <button class="l-btn l-btn--luz" type="button" data-ir="arriba">Elegir mi piso ↑</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="l-sec" id="apartamentos">
+    <header class="l-cab" data-rv>
+      <div><p class="l-ey">Los apartamentos</p><h2>Elige tu <i>tipología</i></h2></div>
+      <div class="l-tabs" role="tablist" aria-label="Torre">
+        <button class="on" data-ltorre="1" role="tab" aria-selected="true">Torre 1</button>
+        <button data-ltorre="2" role="tab" aria-selected="false">Torre 2</button>
+      </div>
+    </header>
+    <p class="l-sub" id="lTorreSub" data-rv></p>
+    <div class="l-tipos" id="lTipos"></div>
+  </section>
+
+  <section class="l-sec l-interiores" id="interiores">
+    <header class="l-cab" data-rv><div><p class="l-ey">Por dentro</p><h2>El apartamento <i>modelo</i></h2></div>
+      <button class="l-btn l-btn--linea" type="button" data-entrar="T1-1001">Recorrer en 360° →</button></header>
+    <div class="l-galeria">
+      <figure class="l-g l-g--grande" data-rv><img src="assets/interiores/a_living-1672.webp" alt="Sala y comedor del apartamento tipo A, abiertos hacia el balcón" loading="lazy" /><figcaption>Sala y comedor · Tipo A</figcaption></figure>
+      <figure class="l-g" data-rv><img src="assets/interiores/a_varanda-1672.webp" alt="Balcón en esquina con jacuzzi y vista al mar" loading="lazy" /><figcaption>Balcón con jacuzzi</figcaption></figure>
+      <figure class="l-g" data-rv><img src="assets/interiores/a_suite-1672.webp" alt="Alcoba principal con ventana hacia el balcón" loading="lazy" /><figcaption>Alcoba principal</figcaption></figure>
+      <figure class="l-g" data-rv><img src="assets/interiores/c_living-1672.webp" alt="Sala del apartamento tipo C" loading="lazy" /><figcaption>Sala · Tipo C</figcaption></figure>
+      <figure class="l-g" data-rv><img src="assets/interiores/b_alcoba-1672.webp" alt="Aparta-suite tipo B, alcoba con cocineta" loading="lazy" /><figcaption>Aparta-suite · Tipo B</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="l-sec l-amen" id="amenidades">
+    <header class="l-cab" data-rv><div><p class="l-ey">Amenidades</p><h2>Vivir como de <i>vacaciones</i></h2></div></header>
+    <div class="l-amen__grid">
+      <figure class="l-a l-a--ancha" data-rv><img src="assets/fotos/piscina-central.webp" alt="Piscina central con zona de agua para niños" loading="lazy" /><figcaption>Piscinas tipo playa</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/lobby.webp" alt="Lobby y recepción" loading="lazy" /><figcaption>Lobby y recepción</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/spa.webp" alt="Zonas húmedas y spa" loading="lazy" /><figcaption>Zonas húmedas y spa</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/gimnasio.webp" alt="Gimnasio" loading="lazy" /><figcaption>Gimnasio</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/coworking.webp" alt="Coworking" loading="lazy" /><figcaption>Coworking</figcaption></figure>
+      <figure class="l-a l-a--ancha" data-rv><img src="assets/fotos/terraza.webp" alt="Terraza en la cubierta con vista al mar" loading="lazy" /><figcaption>Rooftop con vista al mar</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/teatrino.webp" alt="Teatrino" loading="lazy" /><figcaption>Teatrino</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/sala-juegos.webp" alt="Salón de juegos" loading="lazy" /><figcaption>Salón de juegos</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/restaurante.webp" alt="Restaurante" loading="lazy" /><figcaption>Restaurante</figcaption></figure>
+      <figure class="l-a" data-rv><img src="assets/fotos/cafeteria.webp" alt="Cafetería" loading="lazy" /><figcaption>Cafetería</figcaption></figure>
+    </div>
+    <div class="l-amen__torres" id="lAmen" data-rv></div>
+  </section>
+
+  <section class="l-sec l-ficha" id="ficha">
+    <header class="l-cab" data-rv><div><p class="l-ey">Ficha técnica</p><h2>El proyecto <i>en números</i></h2></div></header>
+    <ul class="l-nums" id="lNums" data-rv></ul>
+    <dl class="l-lista" id="lLista" data-rv></dl>
+  </section>
+
+  <section class="l-sec l-contacto" id="contacto">
+    <div class="l-contacto__t" data-rv>
+      <p class="l-ey">Sala de ventas</p>
+      <h2>Agenda una <i>visita</i></h2>
+      <p>Escríbenos por WhatsApp o déjanos tus datos y un asesor te contacta. <span class="l-pend">[completar: dirección y horario de la sala de ventas]</span></p>
+      <a class="l-btn l-btn--luz" id="lWa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <form class="l-form" id="lForm" data-rv novalidate>
+      <label><span>Nombre</span><input name="nombre" autocomplete="name" required /></label>
+      <label><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+      <label><span>Me interesa</span><select name="interes" id="lInteres"></select></label>
+      <button class="l-btn l-btn--luz" type="submit">Enviar por WhatsApp</button>
+      <p class="l-form__aviso" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="l-pie">
+    <div class="l-pie__top">
+      <div class="l-pie__marca"><img src="assets/marca/logo-verde.png" alt="" /><b>Costa Serrana</b><span>Bello Horizonte · Santa Marta</span></div>
+      <nav class="l-pie__nav" aria-label="Secciones">
+        <button type="button" data-ir="arriba">Elegir piso</button>
+        <button type="button" data-ir="apartamentos">Apartamentos</button>
+        <button type="button" data-ir="amenidades">Amenidades</button>
+        <button type="button" data-ir="ficha">Ficha técnica</button>
+        <button type="button" data-ir="contacto">Contacto</button>
+      </nav>
+    </div>
+    <p class="l-legal">Demostración privada para presentación, no publicada. Imágenes meramente ilustrativas. Disponibilidad de ejemplo; precios y disponibilidad sujetos a cambio sin previo aviso. Radicación de documentos para enajenación n.º <span class="l-pend">[completar]</span>.</p>
+  </footer>
+</main>
+
 <noscript><p class="noscript">Esta experiencia necesita JavaScript.</p></noscript>
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/landing.js"></script>
 </body>
 </html>
